@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZisplayTV – Ajouter une Playlist – Stalker (doré)</title>
+<style>
+:root{--g1:#f6d365;--g2:#c9972b;--g3:#7a5410;--gd:#3a2a08;--txt:#fff;--mut:#d6d9ee99}
+*{box-sizing:border-box;margin:0}
+body{background:#000;font-family:Roboto,system-ui,sans-serif;color:var(--txt)}
+.screen{width:2000px;height:900px;position:relative;overflow:hidden;
+ background:radial-gradient(ellipse at 85% 85%,#5a4010aa,transparent 55%),
+ linear-gradient(180deg,#141836 0%,#0a0b1c 45%,#000 100%)}
+/* header */
+.back{position:absolute;top:10px;left:28px;width:78px;height:78px;border-radius:50%;display:grid;place-items:center;
+ background:#c9972b14;border:2px solid #c9972b99}
+.back svg{width:40px;height:40px;fill:none;stroke:var(--g1);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+h1{position:absolute;top:26px;left:142px;font-size:38px;font-weight:500;color:var(--g1)}
+/* left: types */
+.types{position:absolute;left:50px;top:112px;width:516px;display:grid;grid-template-rows:repeat(3,224px);gap:30px}
+.ty{border-radius:8px;display:flex;align-items:center;gap:28px;padding:0 30px;
+ border:2px solid #c9972b99;background:#c9972b0d}
+.ty .ic{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;flex:none;
+ border:2px solid #c9972b99;background:#00000055}
+.ty .ic svg{width:46px;height:46px;fill:none;stroke:var(--g1);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ty b{display:block;font-size:36px;font-weight:700}
+.ty small{display:block;font-size:24px;color:#e9dcb8cc;margin-top:6px}
+/* selected */
+.ty.on{background:linear-gradient(160deg,#a67c1ecc,#4a3408 90%);border-color:#f6d36588;
+ box-shadow:0 0 40px #c9972b55,inset 0 1px 0 #f6d36555}
+.ty.on .ic{background:linear-gradient(135deg,var(--g1),var(--g2) 60%,var(--g3));border-color:#f6d365}
+.ty.on .ic svg{stroke:#2a1d04}
+.ty.on small{color:#fff6dc}
+/* form panel */
+.form{position:absolute;left:603px;top:112px;width:1348px;height:742px;border-radius:30px;padding:24px 38px 30px;
+ background:linear-gradient(160deg,#2a1f0acc,#0d0b06e6 70%);border:2px solid #c9972b66;box-shadow:inset 0 1px 0 #f6d36533;
+ display:flex;flex-direction:column}
+label{display:block;font-size:28px;color:#f1e6c8;margin-bottom:12px}
+label i{font-style:normal;color:var(--g1)}
+.f{height:90px;border-radius:24px;background:#000000b3;border:2px solid #c9972b40;display:flex;align-items:center;padding:0 34px;
+ font-size:31px;color:#bfb39599;justify-content:space-between}
+.f.focus{border-color:var(--g1);box-shadow:0 0 0 4px #f6d36522}
+.f svg{width:46px;height:46px;fill:none;stroke:#c9972bcc;stroke-width:1.8}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:38px;margin-top:20px}
+.form>div:first-child{margin-top:0}
+.btn{margin-top:auto;height:98px;border-radius:24px;display:flex;align-items:center;justify-content:center;gap:14px;
+ font-size:36px;font-weight:700;color:#2a1d04;
+ background:linear-gradient(180deg,var(--g1),var(--g2) 70%,#a87a1c);box-shadow:0 8px 0 var(--g3),0 0 40px #c9972b55}
+/* stalker variant */
+.form .f{height:80px}
+label{margin-bottom:8px}
+.row{margin-top:14px}
+.f .v{color:#fff}
+.chev{width:34px!important;height:34px!important}
+.chips{display:flex;gap:16px}
+.chip{flex:1;height:80px;border-radius:20px;border:2px solid #c9972b40;background:#000000b3;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;font-size:26px;color:#e9dcb8cc;line-height:1.15}
+.chip small{font-size:18px;color:#bfb39599}
+.chip.on{border-color:var(--g1);background:linear-gradient(160deg,#a67c1e66,#4a340866);color:#fff;box-shadow:0 0 0 4px #f6d36522}
+.chip.on small{color:#fff6dc}
+.ua{margin-top:8px;font:20px/1.3 ui-monospace,Menlo,monospace;color:#f6d365cc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style></head><body>
+<div class="screen">
+ <div class="back"><svg viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></div>
+ <h1>Ajouter une Playlist</h1>
+
+ <div class="types">
+  <div class="ty"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/></svg></div>
+   <div><b>Xtream Codes</b><small>Nom et mot de passe</small></div></div>
+  <div class="ty"><div class="ic"><svg viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 006.4 0l3-3a4.5 4.5 0 00-6.4-6.4l-1 1M14 10a4.5 4.5 0 00-6.4 0l-3 3a4.5 4.5 0 006.4 6.4l1-1"/></svg></div>
+   <div><b>Lien M3U</b><small>Une seule adresse</small></div></div>
+  <div class="ty on"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 3l4 4 4-4M7 12h1M7 16h10M11 12h6"/></svg></div>
+   <div><b>Stalker</b><small>Portail et adresse MAC</small></div></div>
+ </div>
+
+ <div class="form">
+  <div><label>URL du portail <i>*</i></label><div class="f focus">http://portail.com:8080/c/</div></div>
+  <div class="row">
+   <div><label>Adresse MAC <i>*</i></label><div class="f"><span class="v">00:1A:79:XX:XX:XX</span></div></div>
+   <div><label>Modèle MAG (boîtier émulé)</label><div class="f"><span class="v">MAG322</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div></div>
+  </div>
+  <div style="margin-top:14px"><label>User-Agent</label>
+   <div class="chips">
+    <div class="chip on">MAG200 stbapp<small>par défaut</small></div>
+    <div class="chip">VLC 3.0.18<small>LibVLC</small></div>
+    <div class="chip">Personnalisé<small>saisie libre</small></div>
+   </div>
+   <div class="ua">Mozilla/5.0 (QtEmbedded; U; Linux; C) AppleWebKit/533.3 (KHTML, like Gecko) MAG200 stbapp ver: 2 rev: 250 Safari/533.3</div>
+  </div>
+  <div class="row">
+   <div><label>Nom de la playlist</label><div class="f">Ma Playlist VIP</div></div>
+   <div><label>Code PIN (optionnel)</label><div class="f">protège cette playlist</div></div>
+  </div>
+  <div class="btn">✓ Se connecter</div>
+ </div>
+</div>
+</body></html>
